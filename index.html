@@ -17,7 +17,7 @@
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:var(--bg);color:var(--fg);font:1.125rem/1.4 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
 main{width:100%;max-width:640px;margin:auto;padding:48px 24px}
 h1{margin:0 0 32px;font-size:clamp(2.75rem,13vw,5rem);line-height:.95;letter-spacing:-.035em;font-weight:800}
-.mark{display:block;width:92px;height:56px;margin-bottom:24px}
+.mark{display:block;width:clamp(176px,52vw,272px);height:auto;margin-bottom:32px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 /* Each link is a pad. Colors repeat in order, so new links need no styling. */
 li{--pad:#ff8663}
@@ -29,8 +29,12 @@ a{display:block;padding:24px;border-radius:24px;border:2px solid transparent;bac
 a:hover{transform:translateY(-2px);box-shadow:0 8px 0 color-mix(in srgb,var(--pad) 65%,#000)}
 a:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--pad) 65%,#000)}
 a:focus-visible{outline:4px solid var(--fg);outline-offset:10px}
-strong{display:block;font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
-.url{display:block;margin-top:4px;overflow-wrap:anywhere}
+strong{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:800;overflow-wrap:anywhere}
+.about{display:block;margin-top:8px;font-size:1.25rem;line-height:1.35;max-width:26em;text-wrap:balance}
+.url{display:block;margin-top:16px;font-weight:600;overflow-wrap:anywhere}
+/* Artifacts: four chords, each trailing off into reverb. */
+.art{display:block;width:calc(100% + 24px);margin:-12px -12px 20px;border-radius:14px;background:var(--ink);stroke-width:9;stroke-linecap:round}
+.art path{opacity:var(--o)}
 .wave{display:flex;align-items:center;gap:1.2%;height:56px;margin-top:20px}
 .wave i{flex:1;height:calc(var(--h)*1%);min-height:4px;border-radius:9px;background:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
@@ -39,10 +43,15 @@ strong{display:block;font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
   .mark rect{transform-box:fill-box;transform-origin:center;animation:riff .45s ease-in-out 4 alternate both}
   .mark rect:nth-child(2){animation-delay:.08s}.mark rect:nth-child(3){animation-delay:.16s}.mark rect:nth-child(4){animation-delay:.24s}.mark rect:nth-child(5){animation-delay:.32s}
   @keyframes riff{from{transform:none}to{transform:scaleY(.4)}}
+  /* The progression plays once on load, and again on hover or focus. */
+  .art path{animation:play .7s ease-out calc(var(--t) + 1s) both}
+  a:is(:hover,:focus-visible) .art path{animation:replay .7s ease-out var(--t) both}
+  @keyframes play{0%{opacity:0}25%{opacity:1}100%{opacity:var(--o)}}
+  @keyframes replay{0%{opacity:0}25%{opacity:1}100%{opacity:var(--o)}}
   @keyframes bounce{to{transform:scaleY(.35)}}
 }
 @media(prefers-reduced-motion:reduce){a{transition:none}a:is(:hover,:active){transform:none}}
-@media(forced-colors:active){a{border-color:LinkText}.wave i{background:LinkText;forced-color-adjust:none}}
+@media(forced-colors:active){a{border-color:LinkText}.wave i{background:LinkText;forced-color-adjust:none}.art{forced-color-adjust:none}}
 </style>
 </head>
 <body>
@@ -50,14 +59,18 @@ strong{display:block;font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
 <svg class="mark" viewBox="0 0 92 56" aria-hidden="true"><rect x="0" y="16" width="12" height="24" rx="6" fill="#ff8663"/><rect x="20" y="4" width="12" height="48" rx="6" fill="#ffcb45"/><rect x="40" y="12" width="12" height="32" rx="6" fill="#6fdcae"/><rect x="60" y="0" width="12" height="56" rx="6" fill="#86c5ff"/><rect x="80" y="18" width="12" height="20" rx="6" fill="#cdaeff"/></svg>
 <h1>Sounds by&nbsp;Sam</h1>
 <!-- To add a link, copy one <li> and change the address, name and short link.
-     Its waveform is drawn from its name; data-wave is optional. -->
+     A link without its own .art picture gets a waveform drawn from its name. -->
 <ul role="list">
-<li><a href="https://soundsbysam.net/artifacts"><strong>Artifacts</strong><span class="url">soundsbysam.net/artifacts</span></a></li>
+<li><a href="https://soundsbysam.net/artifacts">
+<svg class="art" viewBox="0 -8 480 156" aria-hidden="true"><g stroke="#ffcb45"><path d="M23 28h24M23 64h24M23 88h24M23 112h24" style="--o:1;--t:0.0s"/><path d="M61 28h10M61 64h10M61 88h10M61 112h10" style="--o:0.5;--t:0.09s"/><path d="M85 28h4M85 64h4M85 88h4M85 112h4" style="--o:0.3;--t:0.18s"/><path d="M102 28h0.1M102 64h0.1M102 88h0.1M102 112h0.1" style="--o:0.18;--t:0.27s"/><path d="M115 28h0.1M115 64h0.1M115 88h0.1M115 112h0.1" style="--o:0.1;--t:0.36s"/></g><g stroke="#6fdcae"><path d="M137 40h24M137 64h24M137 100h24M137 124h24" style="--o:1;--t:0.42s"/><path d="M175 40h10M175 64h10M175 100h10M175 124h10" style="--o:0.5;--t:0.51s"/><path d="M199 40h4M199 64h4M199 100h4M199 124h4" style="--o:0.3;--t:0.6s"/><path d="M216 40h0.1M216 64h0.1M216 100h0.1M216 124h0.1" style="--o:0.18;--t:0.69s"/><path d="M229 40h0.1M229 64h0.1M229 100h0.1M229 124h0.1" style="--o:0.1;--t:0.78s"/></g><g stroke="#86c5ff"><path d="M251 28h24M251 52h24M251 88h24M251 112h24" style="--o:1;--t:0.84s"/><path d="M289 28h10M289 52h10M289 88h10M289 112h10" style="--o:0.5;--t:0.93s"/><path d="M313 28h4M313 52h4M313 88h4M313 112h4" style="--o:0.3;--t:1.02s"/><path d="M330 28h0.1M330 52h0.1M330 88h0.1M330 112h0.1" style="--o:0.18;--t:1.11s"/><path d="M343 28h0.1M343 52h0.1M343 88h0.1M343 112h0.1" style="--o:0.1;--t:1.2s"/></g><g stroke="#cdaeff"><path d="M365 16h24M365 52h24M365 76h24M365 112h24" style="--o:1;--t:1.26s"/><path d="M403 16h10M403 52h10M403 76h10M403 112h10" style="--o:0.5;--t:1.35s"/><path d="M427 16h4M427 52h4M427 76h4M427 112h4" style="--o:0.3;--t:1.44s"/><path d="M444 16h0.1M444 52h0.1M444 76h0.1M444 112h0.1" style="--o:0.18;--t:1.53s"/><path d="M457 16h0.1M457 52h0.1M457 76h0.1M457 112h0.1" style="--o:0.1;--t:1.62s"/></g></svg>
+<strong>Artifacts</strong>
+<span class="about">A reverb and chord progression playground for the M-VAVE FM-1.</span>
+<span class="url">soundsbysam.net/artifacts</span></a></li>
 </ul>
 </main>
 <script>
 // Decoration only: the links work without it.
-for (const a of document.querySelectorAll('li a')) {
+for (const a of document.querySelectorAll('li a:not(:has(.art))')) {
   let bars = a.dataset.wave?.split(',');
   if (!bars) {
     let s = 7;
