@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sounds by Sam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Music and links from Sam.">
+<meta property="og:title" content="Sounds by Sam">
+<meta property="og:description" content="Music and links from Sam.">
+<meta name="theme-color" content="#fff9ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8663'/%3E%3Cpath d='M8 13v6M13.3 8v16M18.6 11v10M24 14v4' stroke='%23211611' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff9ef;--fg:#211611;--ink:#211611}
+@media(prefers-color-scheme:dark){:root{--bg:#191411;--fg:#fff4e6}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:var(--bg);color:var(--fg);font:1.125rem/1.4 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+main{width:100%;max-width:640px;margin:auto;padding:48px 24px}
+h1{margin:0 0 32px;font-size:clamp(2.75rem,13vw,5rem);line-height:.95;letter-spacing:-.035em;font-weight:800}
+.mark{display:block;width:92px;height:56px;margin-bottom:24px}
+.soon{margin:0;font-size:1.5rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+/* Each link is a pad. Colors repeat in order, so new links need no styling. */
+li{--pad:#ff8663}
+li:nth-child(5n+2){--pad:#ffcb45}
+li:nth-child(5n+3){--pad:#6fdcae}
+li:nth-child(5n+4){--pad:#86c5ff}
+li:nth-child(5n+5){--pad:#cdaeff}
+a{display:block;padding:24px;border-radius:24px;border:2px solid transparent;background:var(--pad);color:var(--ink);text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--pad) 65%,#000);transition:transform .12s,box-shadow .12s}
+a:hover{transform:translateY(-2px);box-shadow:0 8px 0 color-mix(in srgb,var(--pad) 65%,#000)}
+a:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--pad) 65%,#000)}
+a:focus-visible{outline:4px solid var(--fg);outline-offset:10px}
+strong{display:block;font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
+.url{display:block;margin-top:4px;overflow-wrap:anywhere}
+.wave{display:flex;align-items:center;gap:1.2%;height:56px;margin-top:20px}
+.wave i{flex:1;height:calc(var(--h)*1%);min-height:4px;border-radius:9px;background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  a:is(:hover,:focus-visible) .wave i{animation:bounce .5s ease-in-out calc(var(--n)*-70ms) 8 alternate}
+  /* The mark plays one short riff when the page opens, then rests. */
+  .mark rect{transform-box:fill-box;transform-origin:center;animation:riff .45s ease-in-out 4 alternate both}
+  .mark rect:nth-child(2){animation-delay:.08s}.mark rect:nth-child(3){animation-delay:.16s}.mark rect:nth-child(4){animation-delay:.24s}.mark rect:nth-child(5){animation-delay:.32s}
+  @keyframes riff{from{transform:none}to{transform:scaleY(.4)}}
+  @keyframes bounce{to{transform:scaleY(.35)}}
+}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:is(:hover,:active){transform:none}}
+@media(forced-colors:active){a{border-color:LinkText}.wave i{background:LinkText;forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="mark" viewBox="0 0 92 56" aria-hidden="true"><rect x="0" y="16" width="12" height="24" rx="6" fill="#ff8663"/><rect x="20" y="4" width="12" height="48" rx="6" fill="#ffcb45"/><rect x="40" y="12" width="12" height="32" rx="6" fill="#6fdcae"/><rect x="60" y="0" width="12" height="56" rx="6" fill="#86c5ff"/><rect x="80" y="18" width="12" height="20" rx="6" fill="#cdaeff"/></svg>
+<h1>Sounds by&nbsp;Sam</h1>
+<!-- Links go here. Replace the paragraph below with a list, one <li> per link:
+<ul role="list">
+<li><a href="https://soundsbysam.net/NAME"><strong>Title</strong><span class="url">soundsbysam.net/NAME</span></a></li>
+</ul>
+     Each waveform is drawn from the link's title; data-wave is optional. -->
+<p class="soon">Links coming soon.</p>
+</main>
+<script>
+// Decoration only: the links work without it.
+for (const a of document.querySelectorAll('li a')) {
+  let bars = a.dataset.wave?.split(',');
+  if (!bars) {
+    let s = 7;
+    for (const c of a.querySelector('strong').textContent) s = (s * 31 + c.charCodeAt(0)) >>> 0;
+    bars = Array.from({length: 32}, (_, i) => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return Math.round((25 + 75 * s / 2 ** 32) * Math.sin(Math.PI * (i + 1.5) / 34) ** .5);
+    });
+  }
+  const w = document.createElement('span');
+  w.className = 'wave';
+  w.setAttribute('aria-hidden', 'true');
+  bars.forEach((h, n) => {
+    const b = document.createElement('i');
+    b.style.setProperty('--h', h);
+    b.style.setProperty('--n', n * 5 % 13);
+    w.append(b);
+  });
+  a.append(w);
+}
+</script>
+</body>
+</html>
